@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Gaming - Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="particles"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="icon">🎮</span>
+            <span class="text">NEXUS<span class="accent">GAMING</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Discover</a></li>
+            <li><a href="marketplace.html" class="active">Marketplace</a></li>
+            <li><a href="tournaments.html">Tournaments</a></li>
+            <li><a href="community.html">Community</a></li>
+        </ul>
+        <button class="cta-btn">Play Now</button>
+    </nav>
+
+    <header class="section-header" style="text-align: center; margin: 120px 0 50px;">
+        <h1 style="font-size: 3rem;">Digital <span class="accent-glow">Loot Market</span></h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 20px auto;">Buy, sell, and trade rare in-game assets securely across the Nexus network. Upgrade your arsenal and flex your gear.</p>
+    </header>
+
+    <main class="main-content" style="padding-top: 0;">
+        <div class="left-column">
+            
+            <!-- Filter Pills -->
+            <div class="category-filters" style="margin-bottom: 30px;">
+                <button class="pill active">All Loot</button>
+                <button class="pill">Weapons</button>
+                <button class="pill">Skins & Outfits</button>
+                <button class="pill">Vehicles</button>
+                <button class="pill">Pets</button>
+            </div>
+
+            <!-- Marketplace Grid -->
+            <section class="nft-grid">
+                <div class="nft-item glass-card">
+                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1614294149010-950b698f72c0?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="nft-info">
+                        <h3>Plasma Rifle V2</h3>
+                        <p>CyberStrike 2099</p>
+                        <div class="nft-bottom">
+                            <span class="accent">4,500 GC</span>
+                            <span class="time">Legendary</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nft-item glass-card">
+                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="nft-info">
+                        <h3>Neon Wraith Suit</h3>
+                        <p>Neon Valor</p>
+                        <div class="nft-bottom">
+                            <span class="accent">2,400 GC</span>
+                            <span class="time">Epic</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nft-item glass-card">
+                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="nft-info">
+                        <h3>Holo-Blade</h3>
+                        <p>Galactic Apex</p>
+                        <div class="nft-bottom">
+                            <span class="accent">1,800 GC</span>
+                            <span class="time">Rare</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nft-item glass-card">
+                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="nft-info">
+                        <h3>Aero Glider X</h3>
+                        <p>Aero Racers</p>
+                        <div class="nft-bottom">
+                            <span class="accent">3,200 GC</span>
+                            <span class="time">Legendary</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nft-item glass-card">
+                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1582053433976-25c00369fc93?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="nft-info">
+                        <h3>Mecha Ape Pet</h3>
+                        <p>Dark Matter RPG</p>
+                        <div class="nft-bottom">
+                            <span class="accent">6,500 GC</span>
+                            <span class="time">Mythic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nft-item glass-card">
+                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1599508704512-2f19efd1eede?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="nft-info">
+                        <h3>Energy Shield</h3>
+                        <p>CyberStrike 2099</p>
+                        <div class="nft-bottom">
+                            <span class="accent">900 GC</span>
+                            <span class="time">Common</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="right-column">
+            <section class="glass-card activity-feed">
+                <h3>Live Marketplace Feed</h3>
+                <ul class="crypto-list" style="font-size: 0.9rem;">
+                    <li>
+                        <div>
+                            <span class="accent">Loot Drop</span>: Legendary Plasma Rifle
+                            <div style="color: var(--text-muted); font-size: 0.8rem;">Unlocked by @KillaX</div>
+                        </div>
+                        <span style="color: var(--text-muted);">2m ago</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span class="accent" style="color: var(--accent-blue)">Traded</span>: Cyber Punk Car
+                            <div style="color: var(--text-muted); font-size: 0.8rem;">for 12,000 GC</div>
+                        </div>
+                        <span style="color: var(--text-muted);">5m ago</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span class="accent">Listed</span>: Holo Wraith Skin
+                            <div style="color: var(--text-muted); font-size: 0.8rem;">for 2,400 GC</div>
+                        </div>
+                        <span style="color: var(--text-muted);">15m ago</span>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+    </main>
+
+    <footer class="cyber-footer">
+        <div class="footer-content" style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+            <div class="footer-brand" style="flex: 1; min-width: 250px;">
+                <div class="logo">
+                    <span class="icon">🎮</span>
+                    <span class="text">NEXUS<span class="accent">GAMING</span></span>
+                </div>
+                <p style="color: var(--text-muted); margin: 15px 0;">The premier platform for next-gen gamers, competitive eSports tournaments, and exclusive digital loot marketplaces.</p>
+                <div class="social-links" style="display: flex; gap: 10px;">
+                    <a href="#" style="color: var(--accent-purple);">[ Twitch ]</a>
+                    <a href="#" style="color: var(--accent-purple);">[ Discord ]</a>
+                    <a href="#" style="color: var(--accent-purple);">[ X ]</a>
+                </div>
+            </div>
+            
+            <div class="footer-links" style="display: flex; gap: 40px; flex: 2; padding-left: 5%;">
+                <div class="link-group">
+                    <h4 style="color: #fff; margin-bottom: 15px;">Games</h4>
+                    <a href="#" style="display: block; color: var(--text-muted); text-decoration: none; margin-bottom: 10px;">All Titles</a>
+                    <a href="#" style="display: block; color: var(--text-muted); text-decoration: none; margin-bottom: 10px;">Free to Play</a>
+                </div>
+                <div class="link-group">
+                    <h4 style="color: #fff; margin-bottom: 15px;">eSports</h4>
+                    <a href="#" style="display: block; color: var(--text-muted); text-decoration: none; margin-bottom: 10px;">Tournaments</a>
+                    <a href="#" style="display: block; color: var(--text-muted); text-decoration: none; margin-bottom: 10px;">Leaderboards</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
