@@ -42,6 +42,10 @@ const NexusBackend = {
 document.addEventListener('DOMContentLoaded', () => {
 
     // 1. Toast Notification System Integration
+
+
+
+
     const toastContainer = document.createElement('div');
     toastContainer.id = 'toast-container';
     document.body.appendChild(toastContainer);
@@ -364,4 +368,216 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initCustomCursor();
 
+    // --- TOURNAMENT PAGE ENHANCEMENTS (mock UI wiring) ---
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    // Live timer (mock): decreases every second
+    const liveTimer = document.querySelector('[data-live-timer="1"]');
+    if (liveTimer) {
+        const toSeconds = (str) => {
+            const parts = String(str).split(':').map(Number);
+            if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+            if (parts.length === 2) return parts[0] * 60 + parts[1];
+            return 0;
+        };
+        const fromSeconds = (s) => {
+            const hh = Math.floor(s / 3600);
+            const mm = Math.floor((s % 3600) / 60);
+            const ss = s % 60;
+            const pad = (n) => String(n).padStart(2, '0');
+            if (hh > 0) return `${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+            return `${pad(mm)}:${pad(ss)}`;
+        };
+
+        let total = toSeconds(liveTimer.textContent.trim());
+        if (!total) total = 29 * 60 + 18;
+
+        setInterval(() => {
+            total = Math.max(0, total - 1);
+            liveTimer.textContent = fromSeconds(total);
+        }, 1000);
+    }
+
+    // Countdown timers (Featured)
+    $$('[data-countdown]').forEach((el) => {
+        const raw = Number(el.getAttribute('data-countdown'));
+        if (!Number.isFinite(raw)) return;
+
+        const start = raw;
+        const render = (s) => {
+            const hh = Math.floor(s / 3600);
+            const mm = Math.floor((s % 3600) / 60);
+            const ss = s % 60;
+            const pad = (n) => String(n).padStart(2, '0');
+            if (hh > 0) el.textContent = `${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+            else el.textContent = `${pad(mm)}:${pad(ss)}`;
+        };
+
+        let remaining = start;
+        render(remaining);
+        setInterval(() => {
+            remaining = Math.max(0, remaining - 1);
+            render(remaining);
+        }, 1000);
+    });
+
+    // Buttons - watch/join/register/reminder
+    const toastFromData = (btn) => {
+        const dataset = btn.dataset || {};
+        if (dataset.action === 'watch-live') return `Opening broadcast (mock): LIVE tournament...`;
+        if (dataset.category) return `Queueing you into ${dataset.category} tournaments... (mock)`;
+        if (dataset.tourney) return `Registering for ${dataset.tourney}... (mock)`;
+        if (dataset.watch) return `Launching stream: ${dataset.watch} (mock)`;
+        if (dataset.reminder) return `Reminder set for: ${dataset.reminder} (mock)`;
+        return 'Action triggered (mock).';
+    };
+
+    // Hero/Category/Match actions that are not handled by existing backend logic
+    $$('[data-action]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast(toastFromData(btn), 'success');
+        });
+    });
+
+    $$('.btn-join[data-category]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast(toastFromData(btn), 'warning');
+        });
+    });
+
+    // Featured register buttons: use backend mock
+    $$('.btn-register[data-tourney]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const tourney = btn.dataset.tourney;
+            btn.disabled = true;
+            const prevText = btn.textContent;
+            btn.textContent = 'Registering...';
+            try {
+                const msg = await NexusBackend.registerTournament(tourney);
+                showToast(msg, 'success');
+                btn.textContent = 'Registered';
+                btn.style.background = '#00ff7f';
+                btn.style.color = '#05010a';
+            } catch (e) {
+                showToast(e, 'error');
+                btn.disabled = false;
+                btn.textContent = prevText;
+            }
+        });
+    });
+
+    // Secondary watch buttons (featured)
+    $$('.btn-secondary[data-watch]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast(toastFromData(btn), 'success');
+        });
+    });
+
+    // Schedule reminder/watch
+    $$('.reminder[data-reminder], .watch[data-watch], .watch-stream[data-watch]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast(toastFromData(btn), 'success');
+        });
+    });
+
+    // Bracket hover highlight
+    $$('[data-bracket-match]').forEach((m) => {
+        m.addEventListener('mouseenter', () => {
+            m.style.borderColor = 'rgba(72,191,227,0.6)';
+        });
+        m.addEventListener('mouseleave', () => {
+            m.style.borderColor = '';
+        });
+    });
+
+    // FAQ accordion
+    const faqRoot = $('#faq .faq');
+    if (faqRoot) {
+        const qButtons = $$('button.faq-q', faqRoot);
+        const openOne = (idToOpen) => {
+            qButtons.forEach((qbtn) => {
+                const id = qbtn.getAttribute('data-faq');
+                const a = document.getElementById(id);
+                if (!a) return;
+                a.style.display = (id === idToOpen) ? 'block' : 'none';
+            });
+        };
+
+        qButtons.forEach((btn) => {
+            const id = btn.getAttribute('data-faq');
+            const a = document.getElementById(id);
+            if (a) a.style.display = 'none';
+        });
+
+        qButtons.forEach((btn) => {
+            btn.addEventListener('click', () => openOne(btn.getAttribute('data-faq')));
+        });
+    }
+
+    // Community reactions + chat input + poll selection (mock)
+    const tourChatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+    const chatBody = document.getElementById('chat-body');
+
+
+    if (chatSend && chatInput && chatBody) {
+        chatSend.addEventListener('click', () => {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            const div = document.createElement('div');
+            div.className = 'chat-msg';
+            const who = NexusBackend.userState.username ? `@${NexusBackend.userState.username}` : '@Guest';
+            div.innerHTML = `<b>${who}</b> ${text}`;
+
+            chatBody.appendChild(div);
+            chatInput.value = '';
+            showToast('Message sent to live chat (mock).', 'success');
+        });
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') chatSend.click();
+        });
+    }
+
+    $$('.reaction[data-reaction]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            showToast(`Reaction sent: ${btn.dataset.reaction} (mock).`, 'success');
+        });
+    });
+
+    $$('.poll-option[data-poll]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const pollChoice = btn.dataset.poll;
+            showToast(`Poll vote recorded: ${pollChoice} (mock).`, 'success');
+            $$('.poll-option').forEach((b) => (b.style.borderColor = 'rgba(255,255,255,0.1)'));
+            btn.style.borderColor = 'var(--accent-glow)';
+        });
+    });
+
+    // Sponsors slider auto-scroll + pause on hover
+    const sponsorTrack = document.getElementById('sponsor-track');
+    if (sponsorTrack) {
+        let speed = 0.6;
+        const wrapper = sponsorTrack.parentElement;
+        const pause = () => (speed = 0);
+        const resume = () => (speed = 0.6);
+
+        wrapper.addEventListener('mouseenter', pause);
+        wrapper.addEventListener('mouseleave', resume);
+
+        const tick = () => {
+            sponsorTrack.scrollLeft += speed;
+            if (sponsorTrack.scrollLeft >= sponsorTrack.scrollWidth / 2) sponsorTrack.scrollLeft = 0;
+            requestAnimationFrame(tick);
+        };
+        tick();
+    }
+
 });
+

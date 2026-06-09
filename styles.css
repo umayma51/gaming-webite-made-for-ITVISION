@@ -98,11 +98,10 @@ h1 { font-size: 4.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -1px
 h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 25px; }
 
 .accent { color: var(--accent-glow); }
+
+/* Glowing accent animation in hero */
 .accent-glow {
-    background: linear-gradient(to right, var(--accent-glow), var(--accent-blue));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 30px rgba(199, 125, 255, 0.4);
+    animation: heroAccentGlow 2s ease-in-out infinite;
 }
 
 .navbar {
@@ -139,7 +138,8 @@ h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 25px; }
 
 .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 80px 5% 40px; }
 .hero-content { max-width: 800px; margin-bottom: 60px; }
-.hero-content p { color: var(--text-muted); font-size: 1.2rem; margin-top: 15px; }
+.hero-content h1 { animation: heroGlowSlideIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.hero-content p { color: var(--text-muted); font-size: 1.2rem; margin-top: 15px; animation: heroGlowSlideIn 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards; opacity: 0; }
 
 .hero-carousel {
     display: flex; justify-content: center; align-items: center; height: 400px; position: relative; width: 100%; max-width: 1000px; perspective: 1000px;
@@ -149,6 +149,7 @@ h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 25px; }
     background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
     border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px);
     padding: 15px; transition: 0.5s; box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: flex; flex-direction: column;
+    animation: carouselRotateIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 .image-placeholder { width: 100%; flex: 1; border-radius: 12px; background-size: cover; background-position: center; margin-bottom: 15px; }
 
@@ -159,9 +160,9 @@ h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 25px; }
 .card-info { display: flex; justify-content: space-between; align-items: center; }
 .card-info h4 { font-size: 1.1rem; }
 .card-info .price { color: var(--cyan-glow); font-weight: 700; }
-.card-left { transform: translateX(-180px) translateZ(-100px) rotateY(15deg); opacity: 0.7; z-index: 1; }
-.card-center { width: 280px; height: 390px; transform: translateZ(50px); z-index: 2; box-shadow: 0 0 40px rgba(157, 78, 221, 0.4); border-color: rgba(199, 125, 255, 0.5); }
-.card-right { transform: translateX(180px) translateZ(-100px) rotateY(-15deg); opacity: 0.7; z-index: 1; }
+.card-left { transform: translateX(-180px) translateZ(-100px) rotateY(15deg); opacity: 0.7; z-index: 1; animation-delay: 0.2s; }
+.card-center { width: 280px; height: 390px; transform: translateZ(50px); z-index: 2; box-shadow: 0 0 40px rgba(157, 78, 221, 0.4); border-color: rgba(199, 125, 255, 0.5); animation-delay: 0s; animation: carouselCenterPulse 3s ease-in-out infinite 0.8s; }
+.card-right { transform: translateX(180px) translateZ(-100px) rotateY(-15deg); opacity: 0.7; z-index: 1; animation-delay: 0.4s; }
 
 .main-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; padding: 0 5% 80px; max-width: 1440px; margin: 0 auto; }
 
@@ -299,6 +300,121 @@ h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 25px; }
   50% { opacity: 0.5; transform: scale(1.05); }
   100% { opacity: 1; transform: scale(1); }
 }
+
+@keyframes fadeInSlideUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Section Epic Animations */
+@keyframes heroGlowSlideIn {
+    0% { 
+        opacity: 0; 
+        transform: translateY(50px) scale(0.8);
+        filter: blur(10px);
+    }
+    50% {
+        filter: blur(5px);
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+    }
+}
+
+@keyframes heroAccentGlow {
+    0%, 100% {
+        text-shadow: 0 0 20px rgba(199, 125, 255, 0.5), 0 0 40px rgba(199, 125, 255, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 30px rgba(199, 125, 255, 0.8), 0 0 60px rgba(199, 125, 255, 0.5), 0 0 90px rgba(156, 78, 255, 0.3);
+    }
+}
+
+@keyframes carouselRotateIn {
+    0% {
+        opacity: 0;
+        transform: rotateY(90deg) rotateX(20deg) scale(0.5);
+        filter: blur(10px);
+    }
+    60% {
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: rotateY(0deg) rotateX(0deg) scale(1);
+        filter: blur(0px);
+    }
+}
+
+@keyframes carouselCenterPulse {
+    0%, 100% {
+        box-shadow: 0 0 40px rgba(157, 78, 221, 0.4), 0 0 60px rgba(199, 125, 255, 0.2);
+        transform: translateZ(50px) scale(1);
+    }
+    50% {
+        box-shadow: 0 0 60px rgba(157, 78, 221, 0.6), 0 0 100px rgba(199, 125, 255, 0.4);
+        transform: translateZ(50px) scale(1.02);
+    }
+}
+
+/* Enhancing existing card transitions */
+.tourney-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* Glass Shine Effect on Hover */
+.tourney-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 30%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transform: skewX(-20deg);
+    transition: all 0.5s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.tourney-card:hover::before {
+    left: 200%;
+    transition: all 0.8s ease-in-out;
+}
+
+.tourney-card:hover {
+    transform: translateX(10px) translateY(-5px) !important;
+    box-shadow: -5px 15px 30px rgba(0, 0, 0, 0.5) !important;
+    background: linear-gradient(135deg, rgba(30, 15, 50, 0.7), rgba(10, 5, 20, 0.5)) !important;
+}
+
+@keyframes textBreathe {
+    0%, 100% { text-shadow: 0 0 10px rgba(199, 125, 255, 0.4), 0 0 20px rgba(199, 125, 255, 0.2); }
+    50% { text-shadow: 0 0 25px rgba(199, 125, 255, 0.8), 0 0 40px rgba(72, 191, 227, 0.6); }
+}
+
+.accent-glow {
+    animation: textBreathe 3s ease-in-out infinite;
+}
+
+.tourney-action button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px currentColor;
+}
+
+.animate-item {
+    opacity: 0;
+    animation: opening-gasp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
+.delay-5 { animation-delay: 1.0s; }
+.delay-6 { animation-delay: 1.2s; }
 
 .footer-content {
     display: grid;

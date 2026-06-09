@@ -29,57 +29,365 @@
         <button class="cta-btn">Play Now</button>
     </nav>
 
-    <header class="section-header" style="text-align: center; margin: 120px 0 50px;">
-        <h1 style="font-size: 3rem;">Join the <span class="accent-glow">Nexus Core</span></h1>
-        <p style="color: var(--text-muted); max-width: 600px; margin: 20px auto;">Connect with millions of players worldwide. Share strategies, form guilds, and engage in epic discussions.</p>
+    <header class="section-header hero-glow" style="text-align: center; margin: 120px 0 50px; position: relative;">
+        <h1 style="font-size: 4.5rem; text-transform: uppercase; letter-spacing: 2px; line-height: 1.1;">Join The <span class="accent-glow" style="color: var(--cyan-glow, #00f5ff);">Ultimate</span><br>Gaming Community</h1>
+        <p style="color: var(--text-muted); max-width: 700px; margin: 25px auto; font-size: 1.2rem;">Connect with millions of players, assemble your squad, compete in elite brackets, and stream your greatest moments to the world.</p>
+        <div style="display: flex; gap: 20px; justify-content: center; margin-top: 35px; flex-wrap: wrap;">
+            <button class="cta-btn" style="box-shadow: 0 0 25px var(--accent-purple);">Join Community</button>
+            <button class="cta-btn" style="background: rgba(255,255,255,0.05); border: 1px solid var(--accent-blue); backdrop-filter: blur(10px); box-shadow: 0 0 15px rgba(72,191,227,0.2);">Explore Teams</button>
+            <button class="cta-btn" style="background: rgba(255,255,255,0.05); border: 1px solid #ff007f; backdrop-filter: blur(10px); box-shadow: 0 0 15px rgba(255,0,127,0.2);">Watch Live Streams</button>
+        </div>
     </header>
 
-    <main class="main-content" style="padding-top: 0;">
-        <div class="left-column">
+    <section class="community-stats" style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; max-width: 1200px; margin: 0 auto 60px; padding: 0 5%;">
+        <div class="stat-card glass-card" style="text-align: center; flex: 1; min-width: 150px;">
+            <h2 class="accent-glow" style="font-size: 2.8rem; margin-bottom: 5px;">2.5M+</h2>
+            <p style="color: var(--text-muted); font-size: 1rem; font-weight: 500; text-transform: uppercase;">Total Members</p>
+        </div>
+        <div class="stat-card glass-card" style="text-align: center; flex: 1; min-width: 150px;">
+            <h2 style="font-size: 2.8rem; margin-bottom: 5px; color: var(--accent-blue);">450K</h2>
+            <p style="color: var(--text-muted); font-size: 1rem; font-weight: 500; text-transform: uppercase;">Active Players</p>
+        </div>
+        <div class="stat-card glass-card" style="text-align: center; flex: 1; min-width: 150px;">
+            <h2 style="font-size: 2.8rem; margin-bottom: 5px; color: #ff007f;">15K+</h2>
+            <p style="color: var(--text-muted); font-size: 1rem; font-weight: 500; text-transform: uppercase;">Daily Streams</p>
+        </div>
+        <div class="stat-card glass-card" style="text-align: center; flex: 1; min-width: 150px;">
+            <h2 class="accent-glow" style="font-size: 2.8rem; margin-bottom: 5px; color: #00f5ff;">2,400</h2>
+            <p style="color: var(--text-muted); font-size: 1rem; font-weight: 500; text-transform: uppercase;">Tournaments</p>
+        </div>
+    </section>
+
+    <main class="main-content" style="padding-top: 0; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 30px; padding: 0 5%;">
+        
+        <div class="center-column" style="display: flex; flex-direction: column; gap: 40px;">
             
-            <div class="category-filters" style="margin-bottom: 30px;">
-                <button class="pill active">Discussions</button>
-                <button class="pill">Guilds</button>
-                <button class="pill">Media</button>
-                <button class="pill">Support</button>
-            </div>
-
-            <section class="tournaments" style="margin-bottom: 50px;">
-                <div class="tourney-list" style="display: flex; flex-direction: column; gap: 20px;">
-                    <div class="tourney-card glass-card" style="display: flex; flex-direction: column; gap: 10px;">
-                        <div class="tourney-info">
-                            <span class="label" style="background: rgba(157, 78, 221, 0.2); color: var(--accent-glow);">HOT TOPIC</span>
-                            <h3 style="margin-top: 10px;">New Plasma Rifle V2 Meta Strategy</h3>
-                            <p style="color:var(--text-muted); font-size: 0.9rem;">Posted by @CyberNinja • 2 hours ago</p>
-                        </div>
-                        <p style="color: #ccc; margin-top: 5px;">Has anyone figured out the optimal cooling attachments for the new V2 update?</p>
-                        <button class="pill" style="width: 150px; margin-top: 10px;">Join Discussion</button>
-                    </div>
-
-                    <div class="tourney-card glass-card" style="display: flex; flex-direction: column; gap: 10px;">
-                        <div class="tourney-info">
-                            <span class="label" style="background: rgba(0, 255, 127, 0.2); color: #00ff7f;">GUILD RECRUITMENT</span>
-                            <h3 style="margin-top: 10px;">Neon Syndicate is recruiting!</h3>
-                            <p style="color:var(--text-muted); font-size: 0.9rem;">Posted by @WraithKing • 5 hours ago</p>
-                        </div>
-                        <p style="color: #ccc; margin-top: 5px;">Looking for top-tier players for the upcoming CyberStrike World Cup. Minimum rank: Diamond.</p>
-                        <button class="pill" style="width: 150px; margin-top: 10px;">Apply to Guild</button>
+            <div class="community-feed">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                    <h2 style="font-size: 2rem; margin: 0;">Live <span class="accent-glow">Feed</span></h2>
+                    <div class="category-filters" style="display: flex; gap: 10px;">
+                        <button class="pill active" style="background: var(--accent-purple); border-color: var(--accent-purple);">Trending</button>
+                        <button class="pill">Clips</button>
+                        <button class="pill">Discussions</button>
                     </div>
                 </div>
-            </section>
+
+                <div class="feed-posts" style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="glass-card feed-card" style="padding: 20px;">
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                            <div style="width: 45px; height: 45px; border-radius: 50%; background: url('https://i.pravatar.cc/150?u=1') center/cover; border: 2px solid var(--accent-purple);"></div>
+                            <div>
+                                <h4 style="margin: 0; color: #fff; font-size: 1.1rem;">@CyberNinja</h4>
+                                <span style="font-size: 0.85rem; color: var(--text-muted);">2 hours ago in <span style="color: #00f5ff;">#valorant-strats</span></span>
+                            </div>
+                        </div>
+                        <p style="color: #e0e0e0; margin-bottom: 15px; line-height: 1.5;">Just pulled off an insane 1v5 clutch with Jett! Check out these movement mechanics. Are they nerfing her next patch?</p>
+                        <div style="height: 250px; background: #0a0a0f; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--text-muted); position: relative; overflow: hidden; margin-bottom: 15px;">
+                            <div style="position: absolute; inset: 0; background: linear-gradient(45deg, rgba(157,78,221,0.2), transparent);"></div>
+                            <span style="font-size: 3rem; color: #fff; text-shadow: 0 0 15px var(--accent-purple); cursor: pointer;">▶️</span>
+                        </div>
+                        <div style="display: flex; gap: 15px;">
+                            <button class="pill" style="padding: 6px 15px; font-size: 0.9rem; background: rgba(255,0,127,0.1); border-color: rgba(255,0,127,0.3); color: #ff007f;">❤️ 1.2K</button>
+                            <button class="pill" style="padding: 6px 15px; font-size: 0.9rem;">💬 340 Comments</button>
+                            <button class="pill" style="padding: 6px 15px; font-size: 0.9rem; margin-left: auto;">↗ Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="popular-squads">
+                <h2 style="font-size: 2rem; margin-bottom: 25px;">Popular Gaming <span style="color: var(--accent-blue);">Groups</span></h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    
+                    <div class="glass-card squad-card" style="text-align: center; padding: 20px; transition: 0.3s; border-color: rgba(255,70,85,0.3);">
+                        <div style="height: 90px; background: linear-gradient(45deg, #ff4655, #0f1923); border-radius: 12px; margin-bottom: 15px;"></div>
+                        <h3 style="margin-bottom: 5px; font-size: 1.2rem;">Valorant Elite</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;"><span style="color: #00ff7f;">●</span> 1.2K Online • 45K Members</p>
+                        <button class="pill" style="width: 100%; border-color: #ff4655; color: #ff4655;">Join Squad</button>
+                    </div>
+                    
+                    <div class="glass-card squad-card" style="text-align: center; padding: 20px; transition: 0.3s; border-color: rgba(243,156,18,0.3);">
+                        <div style="height: 90px; background: linear-gradient(45deg, #f39c12, #2c3e50); border-radius: 12px; margin-bottom: 15px;"></div>
+                        <h3 style="margin-bottom: 5px; font-size: 1.2rem;">PUBG Clan</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;"><span style="color: #00ff7f;">●</span> 3.4K Online • 120K Members</p>
+                        <button class="pill" style="width: 100%; border-color: #f39c12; color: #f39c12;">Join Clan</button>
+                    </div>
+                    
+                    <div class="glass-card squad-card" style="text-align: center; padding: 20px; transition: 0.3s; border-color: rgba(0,245,255,0.3);">
+                        <div style="height: 90px; background: linear-gradient(45deg, #00f5ff, #0a0a0f); border-radius: 12px; margin-bottom: 15px;"></div>
+                        <h3 style="margin-bottom: 5px; font-size: 1.2rem;">GTA RP Hub</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;"><span style="color: #00ff7f;">●</span> 800 Online • 20K Members</p>
+                        <button class="pill" style="width: 100%; border-color: var(--cyan-glow); color: var(--cyan-glow);">Connect</button>
+                    </div>
+
+                </div>
+            </div>
         </div>
 
-        <aside class="right-column">
-            <section class="glass-card trending-crypto">
-                <h3>Top Contributors</h3>
-                <ul class="crypto-list">
-                    <li><span class="coin">@KillaX</span> <span class="up">Level 99</span></li>
-                    <li><span class="coin">@CyberNinja</span> <span class="up">Level 85</span></li>
-                    <li><span class="coin">@WraithKing</span> <span class="up">Level 70</span></li>
+        <aside class="right-column" style="display: flex; flex-direction: column; gap: 30px;">
+            
+            <section class="glass-card voice-chat-rooms" style="padding: 25px;">
+                <h3 style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">Comms <span style="font-size: 0.8rem; color: #00ff7f; background: rgba(0,255,127,0.1); padding: 3px 8px; border-radius: 12px;">● 4,208 Active</span></h3>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px;">🎙️ Voice Channels</h4>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+                        <li style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: rgba(255,255,255,0.03); border-radius: 8px; cursor: pointer; border-left: 3px solid #00ff7f; transition: 0.2s;">
+                            <span style="font-weight: 500; font-size: 0.95rem;">🔊 Competitive Scrims</span>
+                            <span style="font-size: 0.8rem; color: #00ff7f;">8/10</span>
+                        </li>
+                        <li style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: rgba(255,255,255,0.03); border-radius: 8px; cursor: pointer; transition: 0.2s;">
+                            <span style="font-weight: 500; font-size: 0.95rem; color: var(--text-muted);">🔊 Chill Streamers Lounge</span>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">24/50</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px;">💬 Text Chat</h4>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+                        <li style="padding: 10px 12px; border-radius: 8px; cursor: pointer; color: #e0e0e0; background: rgba(255,255,255,0.03);"># lfg-valorant</li>
+                        <li style="padding: 10px 12px; border-radius: 8px; cursor: pointer; color: var(--text-muted);"># setup-showcase</li>
+                        <li style="padding: 10px 12px; border-radius: 8px; cursor: pointer; color: var(--text-muted);"># general-bans</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="glass-card leaderboard" style="border-color: rgba(255,0,127,0.3); padding: 25px;">
+                <h3 style="margin-bottom: 20px; color: #ff007f; display: flex; align-items: center; gap: 10px;">🏆 Top Ranked Gamers</h3>
+                <ul class="crypto-list" style="list-style: none; display: flex; flex-direction: column; gap: 12px;">
+                    <li style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: rgba(255,0,127,0.1); border-radius: 8px; border: 1px solid rgba(255,0,127,0.3);">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-weight: 800; color: #ff007f; font-size: 1.2rem;">1</span>
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: url('https://i.pravatar.cc/150?u=2') center/cover; border: 2px solid #ff007f; box-shadow: 0 0 10px rgba(255,0,127,0.5);"></div>
+                            <span style="font-weight: 700;">@KillaX</span>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="color: #00ff7f; font-size: 0.85rem; display: block; font-weight: 600;">🔥 12 Win Streak</span>
+                            <span style="font-size: 0.85rem; color: #e0e0e0; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; margin-top: 5px; display: inline-block;">Radiant</span>
+                        </div>
+                    </li>
+                    <li style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-weight: 800; color: var(--text-muted); font-size: 1.2rem;">2</span>
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: url('https://i.pravatar.cc/150?u=3') center/cover;"></div>
+                            <span style="font-weight: 600; color: #e0e0e0;">@WraithKnight</span>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="color: #00ff7f; font-size: 0.85rem; display: block;">🔥 8 Win Streak</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Immortal 3</span>
+                        </div>
+                    </li>
+                    <li style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-weight: 800; color: var(--text-muted); font-size: 1.2rem;">3</span>
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: url('https://i.pravatar.cc/150?u=4') center/cover;"></div>
+                            <span style="font-weight: 600; color: #e0e0e0;">@PixelGod</span>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="color: #ff4655; font-size: 0.85rem; display: block;">💔 Lost 1</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Global Elite</span>
+                        </div>
+                    </li>
                 </ul>
             </section>
         </aside>
     </main>
+
+    <section class="featured-streamers" style="max-width: 1400px; margin: 60px auto; padding: 0 5%;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 30px; text-transform: uppercase;">Featured <span style="color: #ff007f; text-shadow: 0 0 15px rgba(255,0,127,0.5);">Streamers</span></h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px;">
+            <div class="glass-card streamer-card" style="padding: 0; overflow: hidden; border-color: rgba(255,0,127,0.3); transition: 0.3s;">
+                <div style="height: 180px; background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') center/cover; position: relative;">
+                    <span style="position: absolute; top: 10px; left: 10px; background: #ff007f; color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; box-shadow: 0 0 10px rgba(255,0,127,0.8); animation: pulse 2s infinite;">LIVE</span>
+                    <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.8); color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 0.85rem; backdrop-filter: blur(5px);">👁️ 14.5K Viewers</span>
+                </div>
+                <div style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 45px; height: 45px; border-radius: 50%; background: #fff; border: 2px solid #ff007f;"></div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 1.1rem;">Neon_Valkyrie</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 3px 0 0 0;">CyberStrike World Cup Qualifiers</p>
+                        </div>
+                    </div>
+                    <button class="pill" style="border-color: #ff007f; color: #ff007f; background: rgba(255,0,127,0.1);">Follow</button>
+                </div>
+            </div>
+
+            <div class="glass-card streamer-card" style="padding: 0; overflow: hidden; border-color: rgba(0,245,255,0.3); transition: 0.3s;">
+                <div style="height: 180px; background: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') center/cover; position: relative;">
+                    <span style="position: absolute; top: 10px; left: 10px; background: #00f5ff; color: #000; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; box-shadow: 0 0 10px rgba(0,245,255,0.8);">LIVE</span>
+                    <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.8); color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 0.85rem; backdrop-filter: blur(5px);">👁️ 8.2K Viewers</span>
+                </div>
+                <div style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 45px; height: 45px; border-radius: 50%; background: #fff; border: 2px solid #00f5ff;"></div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 1.1rem;">ZeroPing</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 3px 0 0 0;">Grinding to Radiant - Day 4</p>
+                        </div>
+                    </div>
+                    <button class="pill" style="border-color: #00f5ff; color: #00f5ff; background: rgba(0,245,255,0.1);">Follow</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+            <div style="flex: 2; min-width: 300px;">
+                <h2 style="font-size: 2rem; margin-bottom: 25px;">Events & <span class="accent-glow">Announcements</span></h2>
+                <div class="glass-card" style="display: flex; justify-content: space-between; align-items: center; padding: 30px; border-left: 4px solid var(--accent-blue); background: linear-gradient(90deg, rgba(72,191,227,0.1) 0%, rgba(20,10,35,0.4) 100%); flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <span style="color: var(--accent-blue); font-weight: 800; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase;">Community Challenge</span>
+                        <h3 style="margin: 8px 0 10px; font-size: 1.8rem;">Global Headshot Masters</h3>
+                        <p style="color: var(--text-muted); max-width: 450px; margin: 0; line-height: 1.5;">Get 50 headshots in standard matches this weekend to unlock the exclusive Neon Visor skin in your inventory.</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="color: #fff; font-size: 1.2rem; font-weight: 700; margin-bottom: 15px; text-shadow: 0 0 10px rgba(255,255,255,0.3);">Ends in: <span style="color: #ff007f;">48:00:00</span></p>
+                        <button class="cta-btn" style="padding: 10px 25px; font-size: 0.95rem;">Opt In Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="flex: 1; min-width: 300px;">
+                <h2 style="font-size: 2rem; margin-bottom: 25px;">Elite <span style="color: var(--accent-purple);">Tournaments</span></h2>
+                <div class="glass-card" style="padding: 30px; text-align: center; border-color: var(--accent-purple); display: flex; flex-direction: column; justify-content: center; height: 100%;">
+                    <h3 style="margin-bottom: 5px; font-size: 1.5rem;">Neon Series 4v4</h3>
+                    <p style="color: #00ff7f; font-weight: 800; font-size: 1.5rem; margin-bottom: 15px; text-shadow: 0 0 10px rgba(0,255,127,0.4);">Prize Pool: $50,000</p>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Starts in 3 days. Registration open.</p>
+                    <button class="pill" style="width: 100%; border-color: var(--accent-purple); color: #fff; background: var(--accent-purple);">View Brackets</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="community-reviews" style="max-width: 1400px; margin: 80px auto; padding: 0; overflow: hidden;">
+        <div style="text-align: center; margin-bottom: 50px; padding: 0 5%;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 15px;">What Our <span class="accent-glow">Players Say</span></h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">See why thousands of gamers choose Nexus as their primary home for everything eSports & strategy.</p>
+        </div>
+        
+        <style>
+            @keyframes marquee-left-to-right {
+                0% { transform: translateX(-50%); }
+                100% { transform: translateX(0); }
+            }
+            .marquee-container {
+                width: 100vw;
+                position: relative;
+                left: 50%;
+                transform: translateX(-50%);
+                overflow: hidden;
+                padding: 10px 0;
+            }
+            .marquee-track {
+                display: flex;
+                gap: 30px;
+                width: max-content;
+                animation: marquee-left-to-right 25s linear infinite;
+            }
+            .marquee-track:hover {
+                animation-play-state: paused;
+            }
+            .marquee-track .review-card {
+                width: 400px;
+                flex-shrink: 0;
+            }
+        </style>
+
+        <div class="marquee-container">
+            <div class="marquee-track">
+                <!-- First Set of Comments -->
+                <div class="review-card glass-card" style="position: relative; transition: 0.3s; padding: 35px 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: #fff;">TX</div>
+                        <div>
+                            <h4 style="margin: 0; color: #fff; font-size: 1.1rem;">ToxicViper</h4>
+                            <span style="color: var(--accent-glow); font-size: 1rem; letter-spacing: 2px;">★★★★★</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-style: italic; line-height: 1.6; font-size: 1.05rem;">"The best platform to find teammates for competitive play. Guild recruitment here is on another level, found my squad in no time! The UI is also sick."</p>
+                </div>
+                
+                <div class="review-card glass-card" style="position: relative; transition: 0.3s; padding: 35px 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, #00f5ff, var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: #000;">SG</div>
+                        <div>
+                            <h4 style="margin: 0; color: #fff; font-size: 1.1rem;">StarGazer99</h4>
+                            <span style="color: var(--accent-glow); font-size: 1rem; letter-spacing: 2px;">★★★★★</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-style: italic; line-height: 1.6; font-size: 1.05rem;">"Nexus forums are my go-to for checking the latest meta strategies. The community stats are insanely accurate and helpful. So much traffic here!"</p>
+                </div>
+
+                <div class="review-card glass-card" style="position: relative; transition: 0.3s; padding: 35px 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, #ff007f, #3c096c); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: #fff;">DR</div>
+                        <div>
+                            <h4 style="margin: 0; color: #fff; font-size: 1.1rem;">DarkRider</h4>
+                            <span style="color: var(--accent-glow); font-size: 1rem; letter-spacing: 2px;">★★★★★</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-style: italic; line-height: 1.6; font-size: 1.05rem;">"I love the trading and discussion sections. Smooth, sleek UI with an energetic base that never sleeps. Highly recommended for esports!"</p>
+                </div>
+
+                <div class="review-card glass-card" style="position: relative; transition: 0.3s; padding: 35px 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, #f39c12, #e74c3c); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: #fff;">NM</div>
+                        <div>
+                            <h4 style="margin: 0; color: #fff; font-size: 1.1rem;">NeonMage</h4>
+                            <span style="color: var(--accent-glow); font-size: 1rem; letter-spacing: 2px;">★★★★★</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-style: italic; line-height: 1.6; font-size: 1.05rem;">"The tournament section is flawless. I check the brackets here every day. No other platform offers such a smooth streaming integration."</p>
+                </div>
+
+                <!-- Duplicate Second Set for Infinite Marquee Effect -->
+                <div class="review-card glass-card" style="position: relative; transition: 0.3s; padding: 35px 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: #fff;">TX</div>
+                        <div>
+                            <h4 style="margin: 0; color: #fff; font-size: 1.1rem;">ToxicViper</h4>
+                            <span style="color: var(--accent-glow); font-size: 1rem; letter-spacing: 2px;">★★★★★</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-style: italic; line-height: 1.6; font-size: 1.05rem;">"The best platform to find teammates for competitive play. Guild recruitment here is on another level, found my squad in no time! The UI is also sick."</p>
+                </div>
+                
+                <div class="review-card glass-card" style="position: relative; transition: 0.3s; padding: 35px 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, #00f5ff, var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: #000;">SG</div>
+                        <div>
+                            <h4 style="margin: 0; color: #fff; font-size: 1.1rem;">StarGazer99</h4>
+                            <span style="color: var(--accent-glow); font-size: 1rem; letter-spacing: 2px;">★★★★★</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-style: italic; line-height: 1.6; font-size: 1.05rem;">"Nexus forums are my go-to for checking the latest meta strategies. The community stats are insanely accurate and helpful. So much traffic here!"</p>
+                </div>
+
+                <div class="review-card glass-card" style="position: relative; transition: 0.3s; padding: 35px 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, #ff007f, #3c096c); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: #fff;">DR</div>
+                        <div>
+                            <h4 style="margin: 0; color: #fff; font-size: 1.1rem;">DarkRider</h4>
+                            <span style="color: var(--accent-glow); font-size: 1rem; letter-spacing: 2px;">★★★★★</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-style: italic; line-height: 1.6; font-size: 1.05rem;">"I love the trading and discussion sections. Smooth, sleek UI with an energetic base that never sleeps. Highly recommended for esports!"</p>
+                </div>
+
+                <div class="review-card glass-card" style="position: relative; transition: 0.3s; padding: 35px 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, #f39c12, #e74c3c); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: #fff;">NM</div>
+                        <div>
+                            <h4 style="margin: 0; color: #fff; font-size: 1.1rem;">NeonMage</h4>
+                            <span style="color: var(--accent-glow); font-size: 1rem; letter-spacing: 2px;">★★★★★</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-style: italic; line-height: 1.6; font-size: 1.05rem;">"The tournament section is flawless. I check the brackets here every day. No other platform offers such a smooth streaming integration."</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <footer class="cyber-footer">
         <div class="footer-content" style="display: flex; justify-content: space-between; flex-wrap: wrap;">
