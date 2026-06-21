@@ -66,9 +66,33 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => toast.remove(), 500);
         }, 3500);
     }
+    window.showToast = showToast;
+    window.updateWalletDisplay = () => {
+        const walletEl = document.getElementById('wallet-balance');
+        if (walletEl) {
+            walletEl.textContent = NexusBackend.userState.balanceGC.toLocaleString() + ' GC';
+        }
+    };
 
     // 2. Auth / Connect Wallet CTA
     const ctaBtn = document.querySelector('.cta-btn');
+    function updateWalletDisplay() {
+        const walletEl = document.getElementById('wallet-balance');
+        if (walletEl) {
+            walletEl.textContent = NexusBackend.userState.balanceGC.toLocaleString() + ' GC';
+        }
+    }
+    // If already logged in on page load, update wallet display
+    if (NexusBackend.userState.isLoggedIn) {
+        updateWalletDisplay();
+    }
+    // Wallet action buttons (mock)
+    document.querySelectorAll('.wallet-btn.deposit').forEach(btn => {
+        btn.addEventListener('click', () => showToast('Deposit feature coming soon!', 'warning'));
+    });
+    document.querySelectorAll('.wallet-btn.history').forEach(btn => {
+        btn.addEventListener('click', () => showToast('Transaction history loading...', 'success'));
+    });
     ctaBtn.addEventListener('click', async () => {
         if(NexusBackend.userState.isLoggedIn) {
             showToast(`Already authenticated as ${NexusBackend.userState.username}. Balance: ${NexusBackend.userState.balanceGC.toLocaleString()} GC`, 'warning');
@@ -79,8 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const user = await NexusBackend.connectAccount();
             ctaBtn.innerText = `${user.username} (${user.balanceGC.toLocaleString()} GC)`;
-            ctaBtn.style.background = "linear-gradient(45deg, #00ff7f, #00b4d8)"; // Success green/blue
+            ctaBtn.style.background = "linear-gradient(45deg, #00ff7f, #00b4d8)";
             ctaBtn.style.boxShadow = "0 0 20px rgba(0, 255, 127, 0.4)";
+            updateWalletDisplay();
             showToast(`Network sync complete. Welcome, ${user.username}.`, 'success');
         } catch(e) {
             showToast(e, 'error');
@@ -89,33 +114,89 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 3. Purchase Items (The Asset Cards)
+    function getItemPrice(item) {
+        const priceEl = item.querySelector('.accent');
+        if (!priceEl) return 0;
+        return parseInt(priceEl.innerText.replace(/,/g, '').replace(' GC', ''));
+    }
+    function getItemName(item) {
+        const el = item.querySelector('h3');
+        return el ? el.innerText : 'Unknown Item';
+    }
+    async function handlePurchase(item) {
+        const name = getItemName(item);
+        const price = getItemPrice(item);
+        showToast(`Initiating smart contract for ${name}...`, 'warning');
+        try {
+            const res = await NexusBackend.purchaseItem(name, price);
+            showToast(`Asset Purchased: ${name}! Remaining balance: ${res.balance.toLocaleString()} GC`, 'success');
+            item.classList.add('owned');
+            const accent = item.querySelector('.accent');
+            if (accent) {
+                accent.innerText = "OWNED";
+                accent.style.color = "#00ff7f";
+            }
+            const badge = item.querySelector('.rarity-badge, .nft-badge');
+            if (badge) badge.innerText = "OWNED";
+            const overlay = item.querySelector('.nft-overlay');
+            if (overlay) overlay.style.display = 'none';
+            if (ctaBtn) {
+                ctaBtn.innerText = `${NexusBackend.userState.username} (${res.balance.toLocaleString()} GC)`;
+            }
+            updateWalletDisplay();
+        } catch(e) {
+            showToast(e, 'error');
+        }
+    }
     document.querySelectorAll('.nft-item').forEach(item => {
         item.style.cursor = 'pointer';
         item.title = 'Click to Purchase';
-        
         item.addEventListener('click', async () => {
-            const name = item.querySelector('h3').innerText;
-            const priceText = item.querySelector('.accent').innerText;
-            const price = parseInt(priceText.replace(/,/g, '').replace(' GC', '')); // Convert "2,400 GC" to 2400
+            if (item.classList.contains('owned')) {
+                showToast('You already own this item.', 'warning');
+                return;
+            }
+            await handlePurchase(item);
+        });
+        const buyBtn = item.querySelector('.buy-btn');
+        if (buyBtn) {
+            buyBtn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                if (item.classList.contains('owned')) {
+                    showToast('You already own this item.', 'warning');
+                    return;
+                }
+                await handlePurchase(item);
+            });
+        }
+    });
 
-            showToast(`Initiating smart contract for ${name}...`, 'warning');
-            
-            try {
-                const res = await NexusBackend.purchaseItem(name, price);
-                showToast(`Asset Purchased: ${name}! Remaining balance: ${res.balance.toLocaleString()} GC`, 'success');
-                
-                // Update UI visually for bought item
-                item.style.opacity = '0.5';
-                item.querySelector('.accent').innerText = "OWNED";
-                item.querySelector('.accent').style.color = "#00ff7f";
-                
-                // Update header user balance button
-                ctaBtn.innerText = `${NexusBackend.userState.username} (${res.balance.toLocaleString()} GC)`;
-            } catch(e) {
-                showToast(e, 'error');
+    // Spotlight buy button
+    const spotlightBuy = document.querySelector('.spotlight-buy');
+    if (spotlightBuy) {
+        const spotlightItem = spotlightBuy.closest('.featured-spotlight');
+        spotlightBuy.addEventListener('click', async () => {
+            if (spotlightItem) {
+                const name = spotlightItem.querySelector('h3')?.innerText || 'Featured Item';
+                const priceEl = spotlightItem.querySelector('.price-tag');
+                const price = priceEl ? parseInt(priceEl.innerText.replace(/,/g, '').replace(' GC', '')) : 0;
+                showToast(`Initiating smart contract for ${name}...`, 'warning');
+                try {
+                    const res = await NexusBackend.purchaseItem(name, price);
+                    showToast(`Asset Purchased: ${name}! Remaining balance: ${res.balance.toLocaleString()} GC`, 'success');
+                    spotlightBuy.innerText = '✅ OWNED';
+                    spotlightBuy.disabled = true;
+                    spotlightBuy.style.opacity = '0.5';
+                    if (ctaBtn) {
+                        ctaBtn.innerText = `${NexusBackend.userState.username} (${res.balance.toLocaleString()} GC)`;
+                    }
+                    updateWalletDisplay();
+                } catch(e) {
+                    showToast(e, 'error');
+                }
             }
         });
-    });
+    }
 
     // 4. Register for Tournaments
     document.querySelectorAll('.tourney-card').forEach(card => {
@@ -146,28 +227,59 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 5. Category Pills filtering dummy effect
+    // 5. Category Pills filtering (real filtering)
     document.querySelectorAll('.pill').forEach(pill => {
         pill.addEventListener('click', (e) => {
-            // Ignore tournament buttons which share the .pill class in CSS
             if(e.target.innerText === 'Full' || e.target.innerText === 'Registered' || e.target.innerText === 'Register') return;
             
-            // Reset all pills in that section
             const parent = pill.parentElement;
             parent.querySelectorAll('.pill').forEach(p => {
                 p.style.background = "rgba(255,255,255,0.05)";
-                p.style.color = "var(--text-main)";
+                p.style.color = "";
                 p.style.borderColor = "rgba(255,255,255,0.1)";
             });
 
-            // Activate clicked
             pill.style.background = "rgba(157, 78, 221, 0.2)";
             pill.style.borderColor = "var(--accent-purple)";
             pill.style.color = "var(--accent-glow)";
-            
-            showToast(`Filtering database by category: ${pill.innerText}`, 'success');
+
+            const filter = pill.getAttribute('data-filter') || 'all';
+            let visible = 0;
+            document.querySelectorAll('.nft-item').forEach(item => {
+                if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                    item.classList.remove('hidden-item');
+                    visible++;
+                } else {
+                    item.classList.add('hidden-item');
+                }
+            });
+            const countEl = document.getElementById('results-count');
+            if (countEl) countEl.textContent = visible;
+            showToast(`Showing ${visible} items in "${pill.innerText}"`, 'success');
         });
     });
+
+    // 5b. Search functionality
+    const searchInput = document.getElementById('market-search');
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase().trim();
+            let visible = 0;
+            document.querySelectorAll('.nft-item').forEach(item => {
+                const name = item.querySelector('h3')?.innerText.toLowerCase() || '';
+                const game = item.querySelector('.nft-game')?.innerText.toLowerCase() || '';
+                const matches = !query || name.includes(query) || game.includes(query);
+                if (matches) {
+                    item.classList.remove('hidden-item');
+                    visible++;
+                } else {
+                    item.classList.add('hidden-item');
+                }
+            });
+            const countEl = document.getElementById('results-count');
+            if (countEl) countEl.textContent = visible;
+        });
+    }
 
     // 6. Generic Links & Buttons (Nav, Footer, News, View Schedule)
     document.querySelectorAll('a').forEach(link => {
@@ -367,6 +479,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initCustomCursor();
+
+    // --- Deal Timer Countdown (Marketplace)
+    const dealTimer = document.getElementById('deal-timer');
+    if (dealTimer) {
+        const toSeconds = (str) => {
+            const parts = String(str).split(':').map(Number);
+            if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+            if (parts.length === 2) return parts[0] * 60 + parts[1];
+            return 0;
+        };
+        const fromSeconds = (s) => {
+            const hh = Math.floor(s / 3600);
+            const mm = Math.floor((s % 3600) / 60);
+            const ss = s % 60;
+            const pad = (n) => String(n).padStart(2, '0');
+            if (hh > 0) return `${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+            return `${pad(mm)}:${pad(ss)}`;
+        };
+        let total = toSeconds(dealTimer.textContent.trim());
+        if (!total || total < 0) total = 4 * 3600 + 32 * 60 + 18;
+        setInterval(() => {
+            total = Math.max(0, total - 1);
+            dealTimer.textContent = fromSeconds(total);
+            if (total === 0) dealTimer.textContent = 'EXPIRED';
+        }, 1000);
+    }
 
     // --- TOURNAMENT PAGE ENHANCEMENTS (mock UI wiring) ---
     const $ = (sel, root = document) => root.querySelector(sel);

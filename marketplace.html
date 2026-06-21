@@ -6,6 +6,242 @@
     <title>Nexus Gaming - Marketplace</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: { preflight: false },
+            theme: {
+                extend: {
+                    colors: {
+                        'nexus-purple': '#9d4edd',
+                        'nexus-pink': '#ff2a6d',
+                        'nexus-cyan': '#05d9e8',
+                        'nexus-dark': '#010006',
+                        'nexus-neon': '#d1f7ff',
+                    },
+                    fontFamily: { outfit: ['Outfit', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* SCANLINE OVERLAY */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 4px);
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* GRID BACKGROUND */
+        .cyber-grid {
+            background-image:
+                linear-gradient(rgba(157,78,221,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(157,78,221,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .neon-border {
+            border: 2px solid rgba(255,42,109,0.4);
+            box-shadow: 0 0 15px rgba(255,42,109,0.15), inset 0 0 15px rgba(255,42,109,0.05);
+            transition: all 0.3s ease;
+        }
+        .neon-border:hover {
+            border-color: rgba(5,217,232,0.6);
+            box-shadow: 0 0 30px rgba(5,217,232,0.25), inset 0 0 20px rgba(5,217,232,0.08);
+        }
+        .neon-border.cyan {
+            border-color: rgba(5,217,232,0.4);
+            box-shadow: 0 0 15px rgba(5,217,232,0.15);
+        }
+        .neon-border.cyan:hover {
+            border-color: rgba(255,42,109,0.6);
+            box-shadow: 0 0 30px rgba(255,42,109,0.25);
+        }
+
+        .card-neon {
+            position: relative;
+            background: linear-gradient(180deg, rgba(20,10,35,0.9), rgba(5,1,10,0.95));
+            border: 1.5px solid rgba(255,42,109,0.25);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-neon:hover {
+            border-color: var(--nexus-cyan);
+            box-shadow: 0 0 35px rgba(5,217,232,0.2), inset 0 0 20px rgba(5,217,232,0.04);
+            transform: translateY(-6px) scale(1.01);
+        }
+        .card-neon .item-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1.5px solid rgba(255,42,109,0.15);
+            transition: transform 0.5s ease;
+        }
+        .card-neon:hover .item-img {
+            transform: scale(1.05);
+        }
+
+        .rarity-edge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+        .rarity-edge.mythic { background: linear-gradient(90deg, #ff2a6d, #ff6b9d); box-shadow: 0 0 15px #ff2a6d; }
+        .rarity-edge.legendary { background: linear-gradient(90deg, #ffbe0b, #ffd60a); box-shadow: 0 0 15px #ffbe0b; }
+        .rarity-edge.epic { background: linear-gradient(90deg, #9d4edd, #c77dff); box-shadow: 0 0 15px #9d4edd; }
+        .rarity-edge.rare { background: linear-gradient(90deg, #05d9e8, #48bfe3); box-shadow: 0 0 15px #05d9e8; }
+        .rarity-edge.common { background: linear-gradient(90deg, #a395be, #c4b8d8); box-shadow: none; }
+
+        .cat-btn {
+            padding: 8px 24px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--text-muted);
+            position: relative;
+        }
+        .cat-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--nexus-pink);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .cat-btn:hover::after,
+        .cat-btn.active::after {
+            transform: scaleX(1);
+        }
+        .cat-btn:hover { color: #fff; }
+        .cat-btn.active { color: var(--nexus-cyan); }
+
+        .neon-glow-text {
+            text-shadow: 0 0 10px rgba(255,42,109,0.5), 0 0 30px rgba(255,42,109,0.2);
+        }
+
+        .buy-btn-edge {
+            background: transparent;
+            border: 1.5px solid var(--nexus-cyan);
+            color: var(--nexus-cyan);
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+        .buy-btn-edge:hover {
+            background: var(--nexus-cyan);
+            color: #010006;
+            box-shadow: 0 0 30px rgba(5,217,232,0.4);
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+        }
+
+        .glitch-text {
+            position: relative;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+        .glitch-text:hover::before {
+            color: var(--nexus-pink);
+            z-index: -1;
+            animation: glitch-1 0.4s ease;
+        }
+        .glitch-text:hover::after {
+            color: var(--nexus-cyan);
+            z-index: -2;
+            animation: glitch-2 0.4s ease 0.05s;
+        }
+        @keyframes glitch-1 {
+            0% { transform: translate(0); opacity: 0; }
+            20% { transform: translate(-3px, 2px); opacity: 0.8; }
+            40% { transform: translate(3px, -1px); opacity: 0.6; }
+            60% { transform: translate(-2px, 3px); opacity: 0.4; }
+            80% { transform: translate(1px, -2px); opacity: 0.2; }
+            100% { transform: translate(0); opacity: 0; }
+        }
+        @keyframes glitch-2 {
+            0% { transform: translate(0); opacity: 0; }
+            20% { transform: translate(3px, -2px); opacity: 0.8; }
+            40% { transform: translate(-3px, 1px); opacity: 0.6; }
+            60% { transform: translate(2px, -3px); opacity: 0.4; }
+            80% { transform: translate(-1px, 2px); opacity: 0.2; }
+            100% { transform: translate(0); opacity: 0; }
+        }
+
+        .market-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .pulse-cyan {
+            animation: pulseCyan 2s ease-in-out infinite;
+        }
+        @keyframes pulseCyan {
+            0%, 100% { box-shadow: 0 0 15px rgba(5,217,232,0.2); }
+            50% { box-shadow: 0 0 35px rgba(5,217,232,0.5); }
+        }
+
+        .owned-stamp {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            border: 1.5px solid #00ff7f;
+            color: #00ff7f;
+            font-size: 0.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            background: rgba(0,0,0,0.7);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .hex-bg {
+            position: relative;
+        }
+        .hex-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 0L37 11.5v23L20 46 3 34.5v-23z' fill='none' stroke='rgba(157,78,221,0.06)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .cat-btn { font-size: 0.7rem; padding: 6px 14px; }
+        }
+    </style>
 </head>
 <body>
     <div class="background-effects">
@@ -25,162 +261,270 @@
             <li><a href="marketplace.html" class="active">Marketplace</a></li>
             <li><a href="tournaments.html">Tournaments</a></li>
             <li><a href="community.html">Community</a></li>
+            <li><a href="aboutpage.html">About</a></li>
         </ul>
         <button class="cta-btn">Play Now</button>
     </nav>
 
-    <header class="section-header" style="text-align: center; margin: 120px 0 50px;">
-        <h1 style="font-size: 3rem;">Digital <span class="accent-glow">Loot Market</span></h1>
-        <p style="color: var(--text-muted); max-width: 600px; margin: 20px auto;">Buy, sell, and trade rare in-game assets securely across the Nexus network. Upgrade your arsenal and flex your gear.</p>
-    </header>
-
-    <main class="main-content" style="padding-top: 0;">
-        <div class="left-column">
-            
-            <!-- Filter Pills -->
-            <div class="category-filters" style="margin-bottom: 30px;">
-                <button class="pill active">All Loot</button>
-                <button class="pill">Weapons</button>
-                <button class="pill">Skins & Outfits</button>
-                <button class="pill">Vehicles</button>
-                <button class="pill">Pets</button>
+    <!-- HEADER BANNER -->
+    <section class="relative cyber-grid hex-bg overflow-hidden" style="margin: 10px 5% 0; border-bottom: 2px solid rgba(255,42,109,0.3);">
+        <div class="flex flex-col md:flex-row items-stretch">
+            <!-- Left: Title -->
+            <div class="flex-1 p-8 md:p-12 flex flex-col justify-center">
+                <span class="section-title mb-4" style="color: var(--nexus-pink);">// NEXUS MARKETPLACE v2.0</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter leading-none mb-4">
+                    <span class="glitch-text" data-text="LOOT">LOOT</span><br>
+                    <span style="color: var(--nexus-cyan);" class="neon-glow-text">MARKET</span>
+                </h1>
+                <p class="text-sm max-w-md" style="color: var(--text-muted); letter-spacing: 0.5px;">Buy, sell, and trade rare in-game assets. Secure. Fast. Decentralized.</p>
+                <div class="flex gap-4 mt-6">
+                    <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background: #00ff7f;"></span><span class="text-xs" style="color: var(--text-muted);">12,847 Items</span></div>
+                    <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background: var(--nexus-cyan);"></span><span class="text-xs" style="color: var(--text-muted);">8,240 Traders</span></div>
+                    <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background: var(--nexus-pink);"></span><span class="text-xs" style="color: var(--text-muted);">2.4M Volume</span></div>
+                </div>
             </div>
-
-            <!-- Marketplace Grid -->
-            <section class="nft-grid">
-                <div class="nft-item glass-card">
-                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1614294149010-950b698f72c0?auto=format&fit=crop&w=500&q=80');"></div>
-                    <div class="nft-info">
-                        <h3>Plasma Rifle V2</h3>
-                        <p>CyberStrike 2099</p>
-                        <div class="nft-bottom">
-                            <span class="accent">4,500 GC</span>
-                            <span class="time">Legendary</span>
-                        </div>
-                    </div>
+            <!-- Right: Wallet -->
+            <div class="md:w-80 p-8 md:p-12 flex flex-col justify-center" style="background: rgba(255,42,109,0.03); border-left: 1px solid rgba(255,42,109,0.15);">
+                <span class="section-title mb-3" style="color: var(--nexus-cyan);">// WALLET</span>
+                <div class="text-3xl font-extrabold mb-1" style="color: var(--nexus-cyan);" id="wallet-balance">0 <span class="text-sm font-medium" style="color: var(--text-muted);">GC</span></div>
+                <div class="text-xs mb-4" style="color: var(--text-muted);">Connected: <span id="wallet-status">Guest</span></div>
+                <div class="flex gap-2">
+                    <button class="buy-btn-edge text-xs px-4 py-2" id="deposit-btn">+ Deposit</button>
                 </div>
-
-                <div class="nft-item glass-card">
-                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80');"></div>
-                    <div class="nft-info">
-                        <h3>Neon Wraith Suit</h3>
-                        <p>Neon Valor</p>
-                        <div class="nft-bottom">
-                            <span class="accent">2,400 GC</span>
-                            <span class="time">Epic</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="nft-item glass-card">
-                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=500&q=80');"></div>
-                    <div class="nft-info">
-                        <h3>Holo-Blade</h3>
-                        <p>Galactic Apex</p>
-                        <div class="nft-bottom">
-                            <span class="accent">1,800 GC</span>
-                            <span class="time">Rare</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="nft-item glass-card">
-                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=500&q=80');"></div>
-                    <div class="nft-info">
-                        <h3>Aero Glider X</h3>
-                        <p>Aero Racers</p>
-                        <div class="nft-bottom">
-                            <span class="accent">3,200 GC</span>
-                            <span class="time">Legendary</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="nft-item glass-card">
-                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1582053433976-25c00369fc93?auto=format&fit=crop&w=500&q=80');"></div>
-                    <div class="nft-info">
-                        <h3>Mecha Ape Pet</h3>
-                        <p>Dark Matter RPG</p>
-                        <div class="nft-bottom">
-                            <span class="accent">6,500 GC</span>
-                            <span class="time">Mythic</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="nft-item glass-card">
-                    <div class="nft-image" style="background-image: url('https://images.unsplash.com/photo-1599508704512-2f19efd1eede?auto=format&fit=crop&w=500&q=80');"></div>
-                    <div class="nft-info">
-                        <h3>Energy Shield</h3>
-                        <p>CyberStrike 2099</p>
-                        <div class="nft-bottom">
-                            <span class="accent">900 GC</span>
-                            <span class="time">Common</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            </div>
         </div>
+        <!-- Decorative line -->
+        <div class="absolute bottom-0 left-0 right-0 h-px" style="background: linear-gradient(90deg, var(--nexus-pink), var(--nexus-cyan), transparent);"></div>
+    </section>
 
-        <aside class="right-column">
-            <section class="glass-card activity-feed">
-                <h3>Live Marketplace Feed</h3>
-                <ul class="crypto-list" style="font-size: 0.9rem;">
-                    <li>
-                        <div>
-                            <span class="accent">Loot Drop</span>: Legendary Plasma Rifle
-                            <div style="color: var(--text-muted); font-size: 0.8rem;">Unlocked by @KillaX</div>
-                        </div>
-                        <span style="color: var(--text-muted);">2m ago</span>
-                    </li>
-                    <li>
-                        <div>
-                            <span class="accent" style="color: var(--accent-blue)">Traded</span>: Cyber Punk Car
-                            <div style="color: var(--text-muted); font-size: 0.8rem;">for 12,000 GC</div>
-                        </div>
-                        <span style="color: var(--text-muted);">5m ago</span>
-                    </li>
-                    <li>
-                        <div>
-                            <span class="accent">Listed</span>: Holo Wraith Skin
-                            <div style="color: var(--text-muted); font-size: 0.8rem;">for 2,400 GC</div>
-                        </div>
-                        <span style="color: var(--text-muted);">15m ago</span>
-                    </li>
-                </ul>
-            </section>
-        </aside>
-    </main>
+    <!-- FILTER BAR -->
+    <section class="mx-5 mt-8 market-reveal" style="max-width: 1440px; margin-left: auto; margin-right: auto;">
+        <div class="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+            <div class="flex gap-1 flex-wrap" id="cat-bar">
+                <span class="cat-btn active" data-filter="all">ALL</span>
+                <span class="cat-btn" data-filter="weapons">WEAPONS</span>
+                <span class="cat-btn" data-filter="skins">SKINS</span>
+                <span class="cat-btn" data-filter="vehicles">VEHICLES</span>
+                <span class="cat-btn" data-filter="pets">PETS</span>
+            </div>
+            <div class="flex items-center gap-4 w-full md:w-auto">
+                <div class="flex-1 md:flex-none relative">
+                    <input type="text" id="market-search" placeholder="SEARCH ITEMS..." class="w-full md:w-64 px-4 py-2.5 text-sm outline-none" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); font-family: 'Outfit', sans-serif; letter-spacing: 0.5px;">
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm opacity-30">🔍</span>
+                </div>
+                <span class="text-xs whitespace-nowrap" style="color: var(--text-muted);"><strong class="text-white" id="results-count">12</strong> RESULTS</span>
+            </div>
+        </div>
+    </section>
 
+    <!-- ITEM GRID -->
+    <section class="mx-5 mt-6 mb-12" style="max-width: 1440px; margin-left: auto; margin-right: auto;">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="item-grid"></div>
+    </section>
+
+    <!-- FOOTER -->
     <footer class="cyber-footer">
-        <div class="footer-content" style="display: flex; justify-content: space-between; flex-wrap: wrap;">
-            <div class="footer-brand" style="flex: 1; min-width: 250px;">
+        <div class="footer-content">
+            <div class="footer-brand">
                 <div class="logo">
                     <span class="icon">🎮</span>
                     <span class="text">NEXUS<span class="accent">GAMING</span></span>
                 </div>
-                <p style="color: var(--text-muted); margin: 15px 0;">The premier platform for next-gen gamers, competitive eSports tournaments, and exclusive digital loot marketplaces.</p>
-                <div class="social-links" style="display: flex; gap: 10px;">
-                    <a href="#" style="color: var(--accent-purple);">[ Twitch ]</a>
-                    <a href="#" style="color: var(--accent-purple);">[ Discord ]</a>
-                    <a href="#" style="color: var(--accent-purple);">[ X ]</a>
+                <p>The premier platform for next-gen gamers, competitive eSports tournaments, and exclusive digital loot marketplaces.</p>
+                <div class="social-links">
+                    <a href="#">[ Twitch ]</a>
+                    <a href="#">[ Discord ]</a>
+                    <a href="#">[ X ]</a>
                 </div>
             </div>
-            
-            <div class="footer-links" style="display: flex; gap: 40px; flex: 2; padding-left: 5%;">
+            <div class="footer-links">
                 <div class="link-group">
-                    <h4 style="color: #fff; margin-bottom: 15px;">Games</h4>
-                    <a href="#" style="display: block; color: var(--text-muted); text-decoration: none; margin-bottom: 10px;">All Titles</a>
-                    <a href="#" style="display: block; color: var(--text-muted); text-decoration: none; margin-bottom: 10px;">Free to Play</a>
+                    <h4>Games</h4>
+                    <a href="#">All Titles</a>
+                    <a href="#">Free to Play</a>
+                    <a href="#">Early Access</a>
+                    <a href="#">Expansions</a>
                 </div>
                 <div class="link-group">
-                    <h4 style="color: #fff; margin-bottom: 15px;">eSports</h4>
-                    <a href="#" style="display: block; color: var(--text-muted); text-decoration: none; margin-bottom: 10px;">Tournaments</a>
-                    <a href="#" style="display: block; color: var(--text-muted); text-decoration: none; margin-bottom: 10px;">Leaderboards</a>
+                    <h4>eSports</h4>
+                    <a href="#">Tournaments</a>
+                    <a href="#">Leaderboards</a>
+                    <a href="#">Teams</a>
+                    <a href="#">Broadcasting</a>
+                </div>
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="aboutpage.html">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
                 </div>
             </div>
         </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NEXUSGAMING Network.</p>
+        </div>
     </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const items = [
+            { name: 'Plasma Rifle V2', game: 'CyberStrike 2099', price: '4,500', rarity: 'legendary', cat: 'weapons', img: 'https://images.unsplash.com/photo-1614294149010-950b698f72c0?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Neon Wraith Suit', game: 'Neon Valor', price: '2,400', rarity: 'epic', cat: 'skins', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Holo-Blade', game: 'Galactic Apex', price: '1,800', rarity: 'rare', cat: 'weapons', img: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Aero Glider X', game: 'Aero Racers', price: '3,200', rarity: 'legendary', cat: 'vehicles', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Mecha Ape Pet', game: 'Dark Matter RPG', price: '6,500', rarity: 'mythic', cat: 'pets', img: 'https://images.unsplash.com/photo-1582053433976-25c00369fc93?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Energy Shield', game: 'CyberStrike 2099', price: '900', rarity: 'common', cat: 'weapons', img: 'https://images.unsplash.com/photo-1599508704512-2f19efd1eede?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Cyber Katana', game: 'Neon Valor', price: '5,200', rarity: 'mythic', cat: 'weapons', img: 'https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Stealth Drone MK4', game: 'Shadow Ops', price: '2,800', rarity: 'epic', cat: 'vehicles', img: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Phantom Wings', game: 'Galactic Apex', price: '1,200', rarity: 'rare', cat: 'skins', img: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Gravity Hammer', game: 'CyberStrike 2099', price: '3,800', rarity: 'epic', cat: 'weapons', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Shadow Cloak', game: 'Shadow Ops', price: '2,100', rarity: 'rare', cat: 'skins', img: 'https://images.unsplash.com/photo-1620336655055-088d06e36bf2?auto=format&fit=crop&w=500&q=80' },
+            { name: 'Cyber Bike X9', game: 'Aero Racers', price: '7,200', rarity: 'mythic', cat: 'vehicles', img: 'https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&w=500&q=80' },
+        ];
+
+        const rarityInfo = {
+            mythic:  { color: '#ff2a6d', label: 'MYTHIC' },
+            legendary: { color: '#ffbe0b', label: 'LEGENDARY' },
+            epic:    { color: '#c77dff', label: 'EPIC' },
+            rare:    { color: '#05d9e8', label: 'RARE' },
+            common:  { color: '#a395be', label: 'COMMON' },
+        };
+
+        const owned = new Set();
+
+        function renderGrid(data) {
+            const grid = document.getElementById('item-grid');
+            grid.innerHTML = data.map((item, i) => {
+                const ri = rarityInfo[item.rarity];
+                const isOwned = owned.has(item.name);
+                return `
+                    <div class="card-neon market-card" data-cat="${item.cat}" data-rarity="${item.rarity}" data-price="${item.price.replace(',','')}" data-name="${item.name}">
+                        <div class="rarity-edge ${item.rarity}"></div>
+                        ${isOwned ? '<div class="owned-stamp">OWNED</div>' : ''}
+                        <div class="item-img" style="background-image: url('${item.img}');"></div>
+                        <div class="p-3 md:p-4">
+                            <div style="color: ${ri.color};" class="text-[10px] font-bold tracking-[2px] mb-1">${ri.label}</div>
+                            <h3 class="font-extrabold text-sm md:text-base tracking-tight">${item.name}</h3>
+                            <p class="text-xs mt-0.5 mb-3" style="color: var(--text-muted);">${item.game}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-base font-extrabold" style="color: var(--nexus-cyan);">◆ ${item.price} <span class="text-xs font-medium" style="color: var(--text-muted);">GC</span></span>
+                                ${isOwned ? '<span class="text-xs font-bold" style="color: #00ff7f;">✔ OWNED</span>' : '<button class="buy-btn-edge">PURCHASE</button>'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Wire clicks
+            document.querySelectorAll('.card-neon').forEach(card => {
+                card.addEventListener('click', () => {
+                    if (!card.classList.contains('owned')) handleBuy(card);
+                });
+                card.style.cursor = 'pointer';
+            });
+            document.querySelectorAll('.buy-btn-edge').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const card = btn.closest('.card-neon');
+                    if (card && !card.classList.contains('owned')) handleBuy(card);
+                });
+            });
+
+            // GSAP stagger
+            gsap.from('.market-card', {
+                scrollTrigger: { trigger: '#item-grid', start: 'top 92%' },
+                opacity: 0, y: 35, duration: 0.5, stagger: 0.05, ease: 'power3.out',
+                onStart: () => { document.querySelectorAll('.market-card').forEach(c => c.style.opacity = '0'); }
+            });
+        }
+
+        async function handleBuy(card) {
+            const name = card.dataset.name;
+            const price = parseInt(card.dataset.price);
+            showToast(`► INITIATING PURCHASE: ${name}`, 'warning');
+            try {
+                const res = await NexusBackend.purchaseItem(name, price);
+                owned.add(name);
+                card.classList.add('owned');
+                showToast(`✔ ACQUIRED: ${name} | BALANCE: ${res.balance.toLocaleString()} GC`, 'success');
+                const cta = document.querySelector('.cta-btn');
+                if (cta) cta.innerText = `${NexusBackend.userState.username} (${res.balance.toLocaleString()} GC)`;
+                updateWalletDisplay();
+                updateWalletUI();
+                renderGrid(items);
+            } catch(e) {
+                showToast(e, 'error');
+            }
+        }
+
+        function updateWalletUI() {
+            const el = document.getElementById('wallet-balance');
+            if (el) el.innerHTML = `${NexusBackend.userState.balanceGC.toLocaleString()} <span class="text-sm font-medium" style="color: var(--text-muted);">GC</span>`;
+            const status = document.getElementById('wallet-status');
+            if (status) status.textContent = NexusBackend.userState.isLoggedIn ? NexusBackend.userState.username : 'Guest';
+        }
+
+        let activeFilter = 'all', searchQuery = '';
+        function applyFilters() {
+            const cards = document.querySelectorAll('.card-neon');
+            let visible = 0;
+            cards.forEach(c => {
+                const cat = c.dataset.cat;
+                const name = c.dataset.name.toLowerCase();
+                const match = (activeFilter === 'all' || cat === activeFilter) && (!searchQuery || name.includes(searchQuery));
+                c.style.display = match ? '' : 'none';
+                if (match) visible++;
+            });
+            document.getElementById('results-count').textContent = visible;
+        }
+
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                applyFilters();
+            });
+        });
+
+        document.getElementById('market-search')?.addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            applyFilters();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGrid(items);
+            updateWalletUI();
+
+            // Reveal sections
+            gsap.utils.toArray('.market-reveal').forEach((s, i) => {
+                gsap.to(s, {
+                    scrollTrigger: { trigger: s, start: 'top 90%' },
+                    opacity: 1, y: 0, duration: 0.6, delay: i * 0.1, ease: 'power3.out',
+                });
+            });
+
+            // Cat buttons entrance
+            gsap.from('.cat-btn', {
+                scrollTrigger: { trigger: '#cat-bar', start: 'top 90%' },
+                opacity: 0, x: -15, duration: 0.4, stagger: 0.05, ease: 'power2.out',
+            });
+
+            // Header entrance
+            gsap.from('.section-title', { opacity: 0, x: -20, duration: 0.5, delay: 0.1, ease: 'power2.out' });
+            gsap.from('h1', { opacity: 0, y: 30, duration: 0.6, delay: 0.2, ease: 'power3.out' });
+            gsap.from('h1 + p', { opacity: 0, y: 15, duration: 0.5, delay: 0.4, ease: 'power2.out' });
+        });
+
+        // Wallet
+        if (NexusBackend.userState.isLoggedIn) updateWalletUI();
+        document.getElementById('deposit-btn')?.addEventListener('click', () => showToast('Deposit terminal coming soon.', 'warning'));
+    </script>
 
     <script src="script.js"></script>
 </body>

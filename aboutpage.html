@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - NEXUSGAMING</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: { preflight: false },
+            theme: {
+                extend: {
+                    colors: {
+                        'nexus-purple': '#9d4edd',
+                        'nexus-glow': '#c77dff',
+                        'nexus-blue': '#48bfe3',
+                        'nexus-cyan': '#00f5ff',
+                        'nexus-dark': '#05010a',
+                        'nexus-muted': '#a395be',
+                    },
+                    fontFamily: { outfit: ['Outfit', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        .about-section { opacity: 0; transform: translateY(40px); }
+        .stat-number { font-size: 2.8rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-glow), var(--accent-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .team-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .team-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 60px rgba(157, 78, 221, 0.3); }
+        .milestone-line { position: absolute; top: 50%; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue), var(--cyan-glow)); transform: translateY(-50%); border-radius: 4px; }
+        .milestone-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-blue); margin: 0 auto 16px; box-shadow: 0 0 30px var(--accent-blue); position: relative; z-index: 2; transition: 0.3s; }
+        .milestone-dot:hover { transform: scale(1.3); box-shadow: 0 0 50px var(--accent-blue); }
+        .testimonial-card { transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .testimonial-card:hover { transform: translateY(-8px) scale(1.01); }
+        .floating-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.3; pointer-events: none; }
+        .counter-value { font-size: 3.2rem; font-weight: 800; }
+        .hero-title { font-size: 4.5rem; font-weight: 800; line-height: 1.1; }
+        .hover-glow:hover { box-shadow: 0 0 40px rgba(199, 125, 255, 0.3); border-color: var(--accent-glow); }
+        .parallax-shape { position: absolute; border-radius: 50%; background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); opacity: 0.1; pointer-events: none; }
+        .gradient-text { background: linear-gradient(135deg, #c77dff, #48bfe3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .stat-number { font-size: 2rem; }
+            .counter-value { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-effects">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="particles"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="icon">🎮</span>
+            <span class="text">NEXUS<span class="accent">GAMING</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Discover</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="tournaments.html">Tournaments</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="aboutpage.html" class="active">About</a></li>
+        </ul>
+        <button class="cta-btn">Play Now</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative overflow-hidden" style="padding: 80px 5% 60px;">
+        <div class="parallax-shape" style="width: 500px; height: 500px; top: -100px; right: -100px;"></div>
+        <div class="parallax-shape" style="width: 300px; height: 300px; bottom: -50px; left: -50px;"></div>
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <span id="hero-badge" class="inline-block text-sm font-semibold px-5 py-2 rounded-full border mb-8" style="border-color: rgba(199,125,255,0.3); color: var(--accent-glow); background: rgba(157,78,221,0.1);">🎯 Since 2020</span>
+            <h1 id="hero-title" class="hero-title mb-6">About <span class="accent-glow">Nexus Gaming</span></h1>
+            <p id="hero-sub" class="text-lg max-w-2xl mx-auto mb-10" style="color: var(--text-muted);">We're on a mission to build the most immersive, connected, and rewarding gaming ecosystem on the planet. One match, one trade, one victory at a time.</p>
+            <div id="hero-cta" class="flex gap-4 justify-center flex-wrap">
+                <button class="cta-btn text-base px-8 py-4">Join the Network</button>
+                <button class="px-8 py-4 rounded-full font-semibold border transition" style="border-color: rgba(255,255,255,0.15); color: var(--text-muted);" onmouseover="this.style.borderColor='var(--accent-glow)'; this.style.color='#fff';" onmouseout="this.style.borderColor='rgba(255,255,255,0.15)'; this.style.color='var(--text-muted)';">Watch Trailer ▶</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS COUNTERS -->
+    <section class="max-w-6xl mx-auto px-5 pb-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+            <div class="glass-card text-center py-8 rounded-2xl about-section" id="stat-1">
+                <div class="counter-value gradient-text" data-target="3500000">0</div>
+                <div style="color: var(--text-muted);" class="text-sm mt-1 font-medium">Active Players</div>
+            </div>
+            <div class="glass-card text-center py-8 rounded-2xl about-section" id="stat-2">
+                <div class="counter-value gradient-text" data-target="842">0</div>
+                <div style="color: var(--text-muted);" class="text-sm mt-1 font-medium">Game Titles</div>
+            </div>
+            <div class="glass-card text-center py-8 rounded-2xl about-section" id="stat-3">
+                <div class="counter-value gradient-text" data-target="200">0</div>
+                <div style="color: var(--text-muted);" class="text-sm mt-1 font-medium">Studio Partners</div>
+            </div>
+            <div class="glass-card text-center py-8 rounded-2xl about-section" id="stat-4">
+                <div class="counter-value gradient-text" data-target="128">0</div>
+                <div style="color: var(--text-muted);" class="text-sm mt-1 font-medium">Countries Reached</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION / VISION / VALUES -->
+    <section class="max-w-6xl mx-auto px-5 pb-20">
+        <div class="text-center mb-14">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">What We <span class="accent-glow">Stand For</span></h2>
+            <p class="max-w-xl mx-auto" style="color: var(--text-muted);">Three pillars that guide everything we build.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-card about-section p-8 md:p-10 text-center rounded-2xl hover-glow" style="transition: all 0.4s;">
+                <div class="text-5xl mb-6">🚀</div>
+                <h3 class="text-xl font-bold mb-4">Our Mission</h3>
+                <p style="color: var(--text-muted); line-height: 1.7;">To empower every gamer worldwide with cutting-edge tools, a thriving marketplace, and competitive arenas that elevate play to a professional level.</p>
+            </div>
+            <div class="glass-card about-section p-8 md:p-10 text-center rounded-2xl hover-glow" style="transition: all 0.4s;">
+                <div class="text-5xl mb-6">👁️</div>
+                <h3 class="text-xl font-bold mb-4">Our Vision</h3>
+                <p style="color: var(--text-muted); line-height: 1.7;">A unified gaming universe where players, creators, and collectors converge — breaking down barriers between platforms, economies, and genres.</p>
+            </div>
+            <div class="glass-card about-section p-8 md:p-10 text-center rounded-2xl hover-glow" style="transition: all 0.4s;">
+                <div class="text-5xl mb-6">💎</div>
+                <h3 class="text-xl font-bold mb-4">Core Values</h3>
+                <p style="color: var(--text-muted); line-height: 1.7;">Community first, innovation always. We champion fair play, transparency, and the belief that every player deserves a shot at greatness.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="relative overflow-hidden pb-20" style="padding-left: 5%; padding-right: 5%;">
+        <div class="floating-orb" style="width: 400px; height: 400px; background: var(--accent-purple); top: 10%; left: -10%;"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="about-section">
+                    <span class="text-sm font-semibold px-4 py-1.5 rounded-full border inline-block mb-6" style="border-color: rgba(72,191,227,0.3); color: var(--accent-blue);">📖 Our Story</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">From a Dream to a <span class="accent-glow">Global Phenomenon</span></h2>
+                    <div class="space-y-5" style="color: var(--text-muted); line-height: 1.8;">
+                        <p>Founded in 2020 by a team of veteran game developers and eSports enthusiasts, Nexus Gaming started as a small community tournament platform run from a garage. Within months, we grew exponentially as players flocked to our fair-matchmaking system and revolutionary loot marketplace.</p>
+                        <p>Today, we're the premier destination for competitive gaming, digital asset trading, and next-gen entertainment. We partner with over 200 game studios and host the largest online gaming festivals in the world — but our heart remains the same.</p>
+                        <p class="font-semibold" style="color: var(--accent-glow);">From casual players to professional eSports athletes — everyone belongs on the Nexus.</p>
+                    </div>
+                </div>
+                <div class="about-section" style="transform: translateY(0);">
+                    <div class="glass-card relative overflow-hidden rounded-2xl" style="padding: 0; aspect-ratio: 4/3;">
+                        <div class="absolute inset-0 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(157,78,221,0.2), rgba(72,191,227,0.2));">
+                            <span class="text-8xl opacity-60" id="floating-icon">🎮</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6" style="background: linear-gradient(transparent, rgba(5,1,10,0.9));">
+                            <div class="flex gap-4 items-center">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm" style="background: var(--accent-purple);">2020</div>
+                                <div>
+                                    <div class="font-semibold">Founded in lockdown</div>
+                                    <div class="text-sm" style="color: var(--text-muted);">From garage to global</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MILESTONES TIMELINE -->
+    <section class="max-w-6xl mx-auto px-5 pb-20">
+        <div class="text-center mb-14">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Our <span class="accent-glow">Journey</span></h2>
+            <p class="max-w-xl mx-auto" style="color: var(--text-muted);">Key milestones that shaped who we are.</p>
+        </div>
+        <div class="relative pt-10 pb-6">
+            <div class="milestone-line"></div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                <div class="milestone-item about-section text-center relative z-10">
+                    <div class="milestone-dot"></div>
+                    <h4 class="font-bold text-lg">Founded</h4>
+                    <span style="color: var(--text-muted);">2020</span>
+                    <p class="text-xs mt-2" style="color: var(--text-muted);">Platform launched with 100 beta users</p>
+                </div>
+                <div class="milestone-item about-section text-center relative z-10">
+                    <div class="milestone-dot"></div>
+                    <h4 class="font-bold text-lg">1M Players</h4>
+                    <span style="color: var(--text-muted);">2021</span>
+                    <p class="text-xs mt-2" style="color: var(--text-muted);">First million registered users</p>
+                </div>
+                <div class="milestone-item about-section text-center relative z-10">
+                    <div class="milestone-dot"></div>
+                    <h4 class="font-bold text-lg">Marketplace</h4>
+                    <span style="color: var(--text-muted);">2022</span>
+                    <p class="text-xs mt-2" style="color: var(--text-muted);">Digital loot marketplace launched</p>
+                </div>
+                <div class="milestone-item about-section text-center relative z-10">
+                    <div class="milestone-dot"></div>
+                    <h4 class="font-bold text-lg">Global Expansion</h4>
+                    <span style="color: var(--text-muted);">2024</span>
+                    <p class="text-xs mt-2" style="color: var(--text-muted);">80+ countries, 12 languages</p>
+                </div>
+                <div class="milestone-item about-section text-center relative z-10">
+                    <div class="milestone-dot"></div>
+                    <h4 class="font-bold text-lg">3.5M Strong</h4>
+                    <span style="color: var(--text-muted);">2026</span>
+                    <p class="text-xs mt-2" style="color: var(--text-muted);">Global gaming community leader</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="max-w-6xl mx-auto px-5 pb-20">
+        <div class="text-center mb-14">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Meet the <span class="accent-glow">Team</span></h2>
+            <p class="max-w-xl mx-auto" style="color: var(--text-muted);">The minds and hearts behind the machine.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="glass-card team-card about-section p-8 text-center rounded-2xl" style="transition: all 0.4s;">
+                <div class="w-24 h-24 rounded-full mx-auto mb-5 flex items-center justify-center text-4xl" style="background: linear-gradient(135deg, rgba(157,78,221,0.3), rgba(72,191,227,0.3)); box-shadow: 0 0 30px rgba(157,78,221,0.2);">👑</div>
+                <h4 class="font-bold text-lg">Alex "Nexus" Chen</h4>
+                <span class="text-sm font-medium" style="color: var(--accent-glow);">CEO & Co-Founder</span>
+                <p class="text-xs mt-3" style="color: var(--text-muted);">Former pro gamer, turned entrepreneur. 15 years in the industry.</p>
+            </div>
+            <div class="glass-card team-card about-section p-8 text-center rounded-2xl" style="transition: all 0.4s;">
+                <div class="w-24 h-24 rounded-full mx-auto mb-5 flex items-center justify-center text-4xl" style="background: linear-gradient(135deg, rgba(157,78,221,0.3), rgba(72,191,227,0.3)); box-shadow: 0 0 30px rgba(72,191,227,0.2);">⚡</div>
+                <h4 class="font-bold text-lg">Maya Rodriguez</h4>
+                <span class="text-sm font-medium" style="color: var(--accent-glow);">CTO & Co-Founder</span>
+                <p class="text-xs mt-3" style="color: var(--text-muted);">Built scalable systems at Google & Twitch before Nexus.</p>
+            </div>
+            <div class="glass-card team-card about-section p-8 text-center rounded-2xl" style="transition: all 0.4s;">
+                <div class="w-24 h-24 rounded-full mx-auto mb-5 flex items-center justify-center text-4xl" style="background: linear-gradient(135deg, rgba(157,78,221,0.3), rgba(72,191,227,0.3)); box-shadow: 0 0 30px rgba(199,125,255,0.2);">🎯</div>
+                <h4 class="font-bold text-lg">Jay "Striker" Kim</h4>
+                <span class="text-sm font-medium" style="color: var(--accent-glow);">VP of eSports</span>
+                <p class="text-xs mt-3" style="color: var(--text-muted);">Managed global tournaments for Riot & Blizzard.</p>
+            </div>
+            <div class="glass-card team-card about-section p-8 text-center rounded-2xl" style="transition: all 0.4s;">
+                <div class="w-24 h-24 rounded-full mx-auto mb-5 flex items-center justify-center text-4xl" style="background: linear-gradient(135deg, rgba(157,78,221,0.3), rgba(72,191,227,0.3)); box-shadow: 0 0 30px rgba(0,245,255,0.2);">🎨</div>
+                <h4 class="font-bold text-lg">Sarah Williams</h4>
+                <span class="text-sm font-medium" style="color: var(--accent-glow);">Creative Director</span>
+                <p class="text-xs mt-3" style="color: var(--text-muted);">Award-winning designer with credits at EA & Epic Games.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="max-w-6xl mx-auto px-5 pb-20">
+        <div class="text-center mb-14">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">What Players <span class="accent-glow">Say</span></h2>
+            <p class="max-w-xl mx-auto" style="color: var(--text-muted);">Real voices from the Nexus community.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-card testimonial-card about-section p-8 rounded-2xl" style="transition: all 0.4s;">
+                <div class="flex gap-1 mb-5 text-lg">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                <p class="mb-6 italic" style="color: var(--text-muted); line-height: 1.7;">"The marketplace is insane. I've traded over 50K GC worth of items and never had a single issue. Best gaming platform I've ever used."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full" style="background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));"></div>
+                    <div>
+                        <div class="font-semibold text-sm">@CyberViper</div>
+                        <div class="text-xs" style="color: var(--text-muted);">Player since 2021</div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card testimonial-card about-section p-8 rounded-2xl" style="transition: all 0.4s;">
+                <div class="flex gap-1 mb-5 text-lg">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                <p class="mb-6 italic" style="color: var(--text-muted); line-height: 1.7;">"Won my first tournament here and instantly got hooked. The matchmaking is fair and the community is actually supportive. Rare combo!"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full" style="background: linear-gradient(135deg, var(--accent-blue), var(--cyan-glow));"></div>
+                    <div>
+                        <div class="font-semibold text-sm">@NeonStriker</div>
+                        <div class="text-xs" style="color: var(--text-muted);">Tournament Champion</div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card testimonial-card about-section p-8 rounded-2xl" style="transition: all 0.4s;">
+                <div class="flex gap-1 mb-5 text-lg">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                <p class="mb-6 italic" style="color: var(--text-muted); line-height: 1.7;">"The loot market completely changed how I think about gaming assets. Being able to trade skins cross-game is revolutionary. Nexus is the future."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full" style="background: linear-gradient(135deg, var(--accent-glow), var(--accent-purple));"></div>
+                    <div>
+                        <div class="font-semibold text-sm">@PixelQueen</div>
+                        <div class="text-xs" style="color: var(--text-muted);">Top Collector</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-6xl mx-auto px-5 pb-20">
+        <div class="glass-card about-section rounded-3xl overflow-hidden relative" style="padding: 0;">
+            <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(157,78,221,0.15), rgba(72,191,227,0.1));"></div>
+            <div class="relative z-10 p-12 md:p-20 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-5">Ready to Join the <span class="accent-glow">Nexus</span>?</h2>
+                <p class="max-w-lg mx-auto mb-8" style="color: var(--text-muted);">Become part of the fastest-growing gaming community on the planet. Play, trade, and compete with millions.</p>
+                <div class="flex gap-4 justify-center flex-wrap">
+                    <button class="cta-btn text-base px-10 py-4">Create Free Account</button>
+                    <button class="px-8 py-4 rounded-full font-semibold border transition" style="border-color: rgba(255,255,255,0.1); color: var(--text-muted);" onmouseover="this.style.borderColor='var(--accent-blue)'; this.style.color='#fff';" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'; this.style.color='var(--text-muted)';">Explore Games →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="cyber-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="icon">🎮</span>
+                    <span class="text">NEXUS<span class="accent">GAMING</span></span>
+                </div>
+                <p>The premier platform for next-gen gamers, competitive eSports tournaments, and exclusive digital loot marketplaces.</p>
+                <div class="social-links">
+                    <a href="#">[ Twitch ]</a>
+                    <a href="#">[ Discord ]</a>
+                    <a href="#">[ X ]</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Games</h4>
+                    <a href="#">All Titles</a>
+                    <a href="#">Free to Play</a>
+                    <a href="#">Early Access</a>
+                    <a href="#">Expansions</a>
+                </div>
+                <div class="link-group">
+                    <h4>eSports</h4>
+                    <a href="#">Tournaments</a>
+                    <a href="#">Leaderboards</a>
+                    <a href="#">Teams</a>
+                    <a href="#">Broadcasting</a>
+                </div>
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="aboutpage.html">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NEXUSGAMING Network. All rights reserved across all virtual servers.</p>
+        </div>
+    </footer>
+
+    <!-- GAMEBOT WIDGET -->
+    <div id="gamebot-widget">
+        <div id="gamebot-toggle" title="Ask GameBot!">
+            <div class="hi-bubble">Hi! 👋</div>
+            <svg viewBox="0 0 100 120" class="full-body-robot" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="110" rx="18" ry="6" fill="var(--accent-blue)" class="exhaust" />
+                <path d="M 28 55 Q 15 70 20 85" fill="none" stroke="#e6decb" stroke-width="10" stroke-linecap="round"/>
+                <rect x="25" y="45" width="50" height="60" rx="20" fill="#f0eade" />
+                <circle cx="60" cy="55" r="5" fill="#d1c9b8" />
+                <rect x="18" y="8" width="64" height="44" rx="20" fill="#f0eade" />
+                <rect x="26" y="16" width="48" height="28" rx="10" fill="#111" />
+                <rect x="35" y="23" width="8" height="14" rx="4" fill="#88d8ff" class="bot-eye"/>
+                <rect x="57" y="23" width="8" height="14" rx="4" fill="#88d8ff" class="bot-eye"/>
+                <g class="robot-arm">
+                    <path d="M 72 55 Q 85 45 90 25" fill="none" stroke="#e6decb" stroke-width="10" stroke-linecap="round"/>
+                </g>
+            </svg>
+            <div class="online-indicator"></div>
+        </div>
+        <div id="gamebot-chat" class="glass-card hidden">
+            <div class="chat-header">
+                <h4>🎮 GameBot Consultant</h4>
+                <button id="close-bot">&times;</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot">
+                    Hi! I'm GameBot, your hardware and gaming consultant. Tell me your PC/Laptop specs, and I'll suggest the best games for your setup!
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="e.g., 8GB RAM, 256GB SSD, Windows...">
+                <button id="send-bot-btn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Hero Entrance ---
+            gsap.from('#hero-badge', { opacity: 0, y: -30, duration: 0.6, ease: 'power2.out' });
+            gsap.from('#hero-title', { opacity: 0, y: 50, scale: 0.95, duration: 0.8, delay: 0.2, ease: 'power3.out' });
+            gsap.from('#hero-sub', { opacity: 0, y: 30, duration: 0.8, delay: 0.4, ease: 'power2.out' });
+            gsap.from('#hero-cta > *', { opacity: 0, y: 20, duration: 0.5, delay: 0.6, stagger: 0.15, ease: 'back.out(1.7)' });
+
+            // --- Floating Icon in Story Section ---
+            gsap.to('#floating-icon', {
+                y: -15, rotation: -5, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1,
+            });
+
+            // --- About Sections Scroll Reveal ---
+            gsap.utils.toArray('.about-section').forEach((section, i) => {
+                gsap.to(section, {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none',
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    delay: i * 0.08,
+                    ease: 'power3.out',
+                });
+            });
+
+            // --- Counter Animation ---
+            gsap.utils.toArray('.counter-value').forEach((el) => {
+                const target = parseFloat(el.getAttribute('data-target'));
+                const isLarge = target >= 1000000; // 3.5M uses K/M suffix
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: 'top 85%',
+                    onEnter: () => {
+                        if (isLarge) {
+                            const millions = target / 1000000;
+                            gsap.fromTo(el, { textContent: '0' }, {
+                                textContent: millions.toFixed(1),
+                                duration: 2.2,
+                                ease: 'power2.out',
+                                snap: { textContent: 0.1 },
+                                onUpdate: () => {
+                                    const val = parseFloat(el.textContent);
+                                    el.textContent = val.toFixed(1) + 'M';
+                                },
+                                onComplete: () => { el.textContent = '3.5M'; }
+                            });
+                        } else {
+                            gsap.fromTo(el, { textContent: 0 }, {
+                                textContent: target,
+                                duration: 2,
+                                ease: 'power2.out',
+                                snap: { textContent: 1 },
+                            });
+                        }
+                    },
+                    once: true,
+                });
+            });
+
+            // --- Milestones Staggered Entrance ---
+            gsap.utils.toArray('.milestone-item').forEach((item, i) => {
+                gsap.from(item, {
+                    scrollTrigger: {
+                        trigger: '.milestone-item',
+                        start: 'top 80%',
+                        toggleActions: 'play none none none',
+                    },
+                    opacity: 0,
+                    y: 40,
+                    scale: 0.8,
+                    duration: 0.6,
+                    delay: i * 0.15,
+                    ease: 'back.out(1.7)',
+                });
+            });
+
+            // --- Milestone Line Draw ---
+            gsap.from('.milestone-line', {
+                scrollTrigger: {
+                    trigger: '.milestone-line',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none',
+                },
+                scaleX: 0,
+                transformOrigin: 'left center',
+                duration: 1.2,
+                ease: 'power3.inOut',
+            });
+
+            // --- Team Cards Stagger ---
+            gsap.utils.toArray('.team-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none',
+                    },
+                    opacity: 0,
+                    y: 50,
+                    rotationX: 10,
+                    duration: 0.7,
+                    delay: i * 0.1,
+                    ease: 'power3.out',
+                });
+            });
+
+            // --- Testimonials Stagger ---
+            gsap.utils.toArray('.testimonial-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none',
+                    },
+                    opacity: 0,
+                    x: i === 0 ? -50 : i === 2 ? 50 : 0,
+                    y: i === 1 ? 60 : 0,
+                    duration: 0.8,
+                    delay: i * 0.12,
+                    ease: 'power3.out',
+                });
+            });
+
+            // --- Stats Cards Entrance Bounce ---
+            gsap.utils.toArray('.glass-card.text-center.py-8').forEach((stat, i) => {
+                gsap.from(stat, {
+                    scrollTrigger: {
+                        trigger: stat,
+                        start: 'top 85%',
+                    },
+                    opacity: 0,
+                    y: 30,
+                    scale: 0.9,
+                    duration: 0.5,
+                    delay: i * 0.1,
+                    ease: 'back.out(1.7)',
+                });
+            });
+
+            // --- CTA Section Entrance ---
+            gsap.from('.about-section.rounded-3xl', {
+                scrollTrigger: {
+                    trigger: '.about-section.rounded-3xl',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                y: 60,
+                scale: 0.95,
+                duration: 1,
+                ease: 'power3.out',
+            });
+
+            // --- Floating Orbs Parallax ---
+            gsap.to('.floating-orb', {
+                y: -80,
+                ease: 'sine.inOut',
+                scrollTrigger: {
+                    trigger: '.floating-orb',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1.5,
+                },
+            });
+
+            gsap.to('.parallax-shape', {
+                y: -100,
+                rotation: 15,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.parallax-shape',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 2,
+                },
+            });
+
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
